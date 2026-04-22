@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JEMBUT — Ringkas &amp; Cepat</title>
+    <meta name="description" content="Halaman sederhana untuk menjalankan pengecekan dan melihat hasil secara jelas." />
+    <meta property="og:title" content="CekBonus — Ringkas &amp; Cepat" />
+    <meta property="og:description" content="Halaman sederhana untuk menjalankan pengecekan dan melihat hasil secara jelas." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"><div class="logoDot"></div></div>
+          <div class="headerText">
+            <div class="titleRow">
+              <h1>CekBonus</h1>
+              <div class="subtitle">Ringkas &amp; cepat</div>
+            </div>
+            <p class="hint">Kirim antrian ke ekstensi. Jika dibuka sebagai halaman ekstensi, komunikasi langsung. Jika dibuka dari web, memakai bridge <span class="mono">window.postMessage</span>.</p>
+          </div>
+        </div>
+        <div class="badge" id="bridgeBadge">
+          <span class="dot" id="bridgeDot"></span>
+          <span id="bridgeText">Bridge: menunggu</span>
+        </div>
+      </header>
+
+      <main>
+
+      <section class="panel" aria-label="Aksi utama">
+        <div class="panelHeader">
+          <div>
+            <h2 class="panelTitle">Input Tiket</h2>
+            <p class="panelDesc">Isi satu tiket atau gunakan multi input untuk beberapa baris.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div>
+            <label for="userId">User ID</label>
+            <input id="userId" type="text" autocomplete="off" placeholder="Contoh: 123456" />
+            <p class="fieldHint">Akan dinormalisasi (spasi dipotong).</p>
+          </div>
+          <div>
+            <label for="ticketCode">Kode Tiket (Tx ID)</label>
+            <input id="ticketCode" type="text" autocomplete="off" placeholder="Contoh: 2025..." />
+            <p class="fieldHint">Minimal isi User ID + Tx ID untuk mengirim.</p>
+          </div>
+          <div>
+            <label for="betting">Betting (opsional)</label>
+            <input id="betting" type="text" autocomplete="off" placeholder="Contoh: 200" />
+            <p class="fieldHint">Opsional, dipakai untuk pembanding.</p>
+          </div>
+          <div>
+            <label for="bulk">Multi input (opsional)</label>
+            <textarea id="bulk" placeholder="Satu baris per tiket: userId,txId,betting"></textarea>
+            <p class="fieldHint">Format: <span class="mono">userId,txId,betting</span> (betting boleh kosong).</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="sendBtn" type="button">Kirim & Cek</button>
+          <button class="btn secondary" id="copyBtn" type="button">Salin Hasil</button>
+          <button class="btn danger" id="clearBtn" type="button">Bersihkan Tabel</button>
+          <p class="statusline rowGrow" id="status">Siap.</p>
+        </div>
+
+        <details>
+          <summary>Pengaturan (opsional)</summary>
+          <div class="grid" style="margin-top: 12px">
+            <div>
+              <label for="adminUrl">URL Dasar Admin</label>
+              <input id="adminUrl" type="url" placeholder="https://ag-latoto.idrbo.com" />
+            </div>
+            <div>
+              <label for="executorName">Nama Eksekutor</label>
+              <input id="executorName" type="text" placeholder="Nama Anda" />
+            </div>
+            <div>
+              <label for="startDate">Tanggal Mulai</label>
+              <input id="startDate" type="date" />
+            </div>
+            <div>
+              <label for="endDate">Tanggal Akhir</label>
+              <input id="endDate" type="date" />
+            </div>
+            <div style="grid-column: 1 / -1">
+              <label for="agentHeaders">Header Auth/Agent (paste)</label>
+              <textarea
+                id="agentHeaders"
+                placeholder="Contoh:\nX-Access-Token\n&lt;token&gt;\nX-Agent-Pkid\n1\nX-Agent-Role\nLeader\nX-Agent-Suid\nWDBOS\nX-Agent-User\nleaderdeddy\nX-Agent-UserId\n1872..."
+              ></textarea>
+              <p class="hint" style="margin: 8px 0 0">
+                Nilai akan disimpan ke storage ekstensi bila bridge aktif. Jangan tempel token produksi di lingkungan yang tidak aman.
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel" aria-label="Hasil">
+        <div class="panelHeader">
+          <div>
+            <h2 class="panelTitle">Hasil</h2>
+            <p class="panelDesc">Tabel akan ter-update otomatis saat hasil masuk.</p>
+          </div>
+        </div>
+        <div class="tableWrap" role="region" aria-label="Tabel hasil" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Tx ID</th>
+                <th>Debet</th>
+                <th>Scatter</th>
+                <th>Status Cek</th>
+                <th>BONUSSMB</th>
+              </tr>
+            </thead>
+            <tbody id="resultBody">
+              <tr>
+                <td colspan="6">Belum ada data</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      </main>
+
+      <footer>
+        <div>Tips: gunakan <span class="mono">Multi input</span> untuk batch.</div>
+        <div>UI minimalis untuk workflow cepat.</div>
+      </footer>
+    </div>
+
+    <script src="index.globals.js"></script>
+    <script src="index.parse.js"></script>
+    <script src="index.results.js"></script>
+    <script src="index.integration.js"></script>
+    <script src="index.events.js"></script>
+  </body>
+</html>
